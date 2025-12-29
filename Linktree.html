@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V Chocolate | تواصل معنا</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-green: #1a3c34;
+            --bg-dark: #121212;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, #1a3c34 0%, #000 70%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* حاوية المحتوى */
+        .container {
+            width: 100%;
+            max-width: 450px; /* عرض مناسب للجوال */
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* الشعار */
+        .logo-container {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: contain; /* تم التعديل ليظهر الشعار كاملاً */
+            background: #fff; /* خلفية بيضاء للشعار */
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            padding: 5px;
+            animation: pulse 3s infinite;
+        }
+
+        .brand-name {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .brand-bio {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* زر الواتساب */
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .link-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .icon-box {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        /* تصميم بطاقة الخريطة */
+        .map-card {
+            display: block;
+            background: #222;
+            border-radius: 15px;
+            overflow: hidden;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .map-preview {
+            height: 150px;
+            width: 100%;
+            background-image: url('https://maps.googleapis.com/maps/api/staticmap?center=24.4686,39.6142&zoom=15&size=600x300&maptype=roadmap&style=feature:all|element:all|saturation:-100&key=YOUR_API_KEY'); 
+            /* بديل للصورة في حال لم تعمل API */
+            background-color: #2c3e50; 
+            background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        /* علامة الموقع */
+        .map-pin {
+            color: #e74c3c;
+            font-size: 2.5rem;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));
+            animation: bounce 2s infinite;
+        }
+
+        .map-info {
+            padding: 15px;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .map-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: var(--gold);
+        }
+
+        /* تذييل الصفحة */
+        .footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* حركات */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+    </style>
+</head>
+<body>
+
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('logoshowintheshop.jpeg') center/cover; opacity: 0.15; z-index: 1; pointer-events: none;"></div>
+
+    <div class="container">
+        
+        <div class="logo-container">
+            <img src="Images/WhatsApp Image 2025-12-28 at 5.47.16 AM.jpeg" alt="V Chocolate" class="logo-img">
+        </div>
+        
+        <h1 class="brand-name">V Chocolate</h1>
+        <p class="brand-bio">مذاق الفخامة الحقيقي | The Real Taste of Chocolate</p>
+
+        <a href="https://wa.me/966500000000" target="_blank" class="link-btn">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="icon-box" style="color: #25D366;"><i class="fab fa-whatsapp"></i></div>
+                <div style="text-align: right;">
+                    <div style="font-weight: bold; font-size: 1.1rem;">تواصل عبر الواتساب</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">للطلبات والاستفسارات</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-left" style="opacity: 0.5;"></i>
+        </a>
+
+        <a href="https://maps.google.com/?q=V+Chocolate" target="_blank" class="map-card">
+            <div class="map-preview">
+                <i class="fas fa-map-marker-alt map-pin"></i>
+                <div style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); padding: 5px 10px; border-radius: 5px; font-size: 0.7rem;">Click to Open</div>
+            </div>
+            <div class="map-info">
+                <div style="text-align: right;">
+                    <div style="font-weight: bold; color: var(--gold); font-size: 1.1rem;">موقع المعرض</div>
+                    <div style="font-size: 0.85rem; color: #ccc;">V Chocolate, المدينة المنورة</div>
+                </div>
+                <div style="background: var(--gold); color: #000; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-location-arrow"></i>
+                </div>
+            </div>
+        </a>
+
+        <div class="footer">
+            &copy; 2025 V Chocolate Group
+        </div>
+
+    </div>
+
+</body>
+</html>
